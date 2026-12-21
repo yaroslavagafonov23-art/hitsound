@@ -4,7 +4,7 @@ import javazoom.jl.player.Player;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.util.ActionResult;
+import net.minecraft.world.InteractionResult;
 
 import java.io.BufferedInputStream;
 import java.io.File;
@@ -25,11 +25,11 @@ public class HitSoundClient implements ClientModInitializer {
             e.printStackTrace();
         }
 
-        AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-            if (world.isClient()) {
+        AttackEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
+            if (level.isClientSide()) {
                 playMp3();
             }
-            return ActionResult.PASS;
+            return InteractionResult.PASS;
         });
     }
 
@@ -49,3 +49,4 @@ public class HitSoundClient implements ClientModInitializer {
         }).start();
     }
 }
+
