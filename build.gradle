@@ -80,3 +80,11 @@ publishing {
 		// retrieving dependencies.
 	}
 }
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'javazoom:jlayer:1.0.1'
+    include 'javazoom:jlayer:1.0.1'
+}
